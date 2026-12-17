@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4eb">
+  <meta name="description" content="나의 관계 패턴을 한 장의 카드로 만나고, 상세 풀이를 미리 읽어 보세요.">
+  <title>사이결 | 나의 관계 카드</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8f4eb;
+  --ink: #27201e;
+  --muted: #685b56;
+  --plum: #3f1d31;
+  --line: #e2d7ca;
+  --serif: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.6; word-break: keep-all; }
+button, input { font: inherit; }
+a { color: inherit; }
+[id] { scroll-margin-top: 1.25rem; }
+:focus-visible { outline: 3px solid #a04a65; outline-offset: 4px; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 1; background: white; padding: .5rem 1rem; }
+.wrap { width: min(1060px, calc(100% - 3rem)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 73px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.wordmark { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; font-family: var(--serif); font-weight: 800; font-size: 1.35rem; white-space: nowrap; }
+.wordmark span { color: #a14763; font-family: system-ui, sans-serif; }
+nav { display: flex; gap: clamp(1rem, 4vw, 2rem); color: var(--muted); font-size: .94rem; }
+nav a { text-decoration: none; padding-block: .65rem; white-space: nowrap; }
+nav a:hover { color: var(--plum); text-decoration: underline; text-underline-offset: .25em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; column-gap: clamp(2rem, 8vw, 7rem); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+h1, h2, p { margin: 0; }
+h1, .sample h2 { font-family: var(--serif); letter-spacing: -.065em; line-height: 1.15; }
+h1 { font-size: clamp(3.3rem, 7.5vw, 6.6rem); font-weight: 800; }
+.lede { margin-top: 1.5rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.125rem); }
+form { margin-top: 2.5rem; }
+label { display: block; margin-bottom: .5rem; font-size: .94rem; font-weight: 750; }
+label span { color: var(--muted); font-weight: 500; }
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; max-width: 460px; }
+input[type=date] { padding: .72rem .75rem; min-width: 0; width: 100%; min-height: 50px; border: 1px solid #ac9a8f; border-radius: 9px; background: #fffdfa; color: var(--ink); -webkit-appearance: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 9px; padding: .73rem 1.05rem; min-height: 48px; cursor: pointer; font-weight: 750; text-align: center; }
+.primary { background: var(--plum); color: #fff7ee; }
+.primary:hover { background: #572643; }
+.secondary { color: var(--plum); background: #fffaf4; border-color: #cab5a8; width: 100%; }
+.secondary:hover { background: #f0e4d8; }
+.note { margin-top: .68rem; font-size: .875rem; color: var(--muted); max-width: 435px; }
+.card-column { min-width: 0; display: grid; gap: .65rem; }
+.relation-card { position: relative; overflow: hidden; isolation: isolate; color: #fff3e5; background: radial-gradient(ellipse at 50% 38%, #6a3650 0%, #482238 46%, #2d1728 90%); box-shadow: 0 20px 55px #38202b24; border: 1px solid #704b5b; border-radius: 18px; padding: clamp(1.05rem, 3.5vw, 1.65rem); }
+.relation-card::before { content: ""; position: absolute; z-index: -1; inset: 8px; border: 1px solid #e6b6a64a; border-radius: 12px; pointer-events: none; }
+.card-top { display: flex; justify-content: space-between; gap: .5rem; color: #f1c5b8; font-size: .875rem; }
+.card-top span:first-child { font-family: var(--serif); font-weight: 800; }
+.ornament { height: clamp(130px, 25vw, 190px); position: relative; display: grid; place-items: center; margin-block: .6rem; }
+.orbit { display: block; position: absolute; width: min(230px, 82%); height: 48%; border: 1px solid #e9b4ad90; border-radius: 50%; transform: rotate(-22deg); }
+.orbit-two { transform: rotate(35deg); }
+.orbit-three { transform: rotate(88deg); width: min(174px, 65%); }
+.moon { position: absolute; width: 80px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 31% 25%, #ffeade, #f4bea6 36%, #b05f74 77%, #793a5c); box-shadow: 0 0 35px #ecaa8c40; border: 1px solid #ffded6a0; }
+.star { position: absolute; color: #f9d4ac; font-size: 1.2rem; }
+.star-one { top: 18%; left: 22%; }
+.star-two { bottom: 17%; right: 19%; }
+.star-three { top: 14%; right: 29%; font-size: 1.7rem; }
+.card-body { text-align: center; }
+.card-kicker { font-size: .875rem; color: #f0bfb2; }
+.card-body h2 { margin-top: .35rem; font: 750 clamp(1.48rem, 3vw, 2rem)/1.35 var(--serif); letter-spacing: -.05em; }
+.card-body > p:last-child { margin-top: .62rem; color: #f6ddd1; font-size: .985rem; }
+.card-types { display: flex; flex-wrap: wrap; justify-content: center; gap: .42rem; margin-top: 1.15rem; padding-bottom: .15rem; }
+.card-types span { border: 1px solid #f7c2af55; font-size: .875rem; border-radius: 99px; padding: .23rem .6rem; color: #f5d2c4; }
+.sample { padding-block: clamp(3.5rem, 7vw, 6rem); background: #ede4d8; border-block: 1px solid var(--line); }
+.sample-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 490px); gap: clamp(1.6rem, 6vw, 5rem); align-items: start; }
+.eyebrow { margin-bottom: .85rem; color: #754457; font-size: .94rem; font-weight: 800; }
+.sample h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); }
+.sample-lede { color: var(--muted); margin-top: 1.15rem; }
+.price { margin-top: 1.6rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem .8rem; }
+.price strong { font-size: 1.6rem; color: var(--plum); }
+.price span { font-size: .875rem; color: var(--muted); }
+.report { background: #fffaf2; border: 1px solid #d9cabd; border-radius: 15px; padding: clamp(1rem, 3vw, 1.6rem); }
+.report-head { padding-bottom: .85rem; }
+.report-head span { color: var(--muted); font-size: .875rem; }
+.report-head p { font-family: var(--serif); font-weight: 800; font-size: 1.35rem; margin-top: .19rem; }
+details { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .8rem .25rem; cursor: pointer; font-weight: 800; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; border-right: 2px solid #775460; border-bottom: 2px solid #775460; width: .5rem; height: .5rem; transform: rotate(45deg); margin-right: .5rem; flex: none; }
+details[open] summary::after { transform: rotate(225deg); }
+details p { color: var(--muted); padding-inline: .25rem; }
+blockquote { margin: .75rem .25rem 1rem; padding: .52rem .75rem; border-left: 3px solid #ae7182; background: #f1e5de; color: #482638; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: center; min-height: 94px; padding-block: .8rem; }
+.footer p { font-size: .875rem; color: var(--muted); }
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 2rem); }
+  .header-inner { min-height: 60px; }
+  .hero, .sample-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 2rem; padding-block: 2.75rem 3.2rem; }
+  .hero h1 { font-size: clamp(3rem, 13vw, 4.85rem); }
+  form { margin-top: 1.65rem; }
+  .card-column { width: min(100%, 420px); justify-self: center; }
+  .desktop-break { display: none; }
+}
+@media (max-width: 355px) {
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: .65rem; font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+</style>
+  
+</head>
+<body>
+  <a class="skip" href="#main">본문으로</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./"><span aria-hidden="true">✳</span> 사이결</a>
+      <nav aria-label="페이지 내 이동"><a href="#make">무료 카드</a><a href="#sample">상세 샘플</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="intro" id="make">
+        <h1 id="hero-title">나는 어떻게<br>가까워질까?</h1>
+        <p class="lede">마음을 여는 방식부터 서운할 때의 습관까지.<br class="desktop-break"> 나의 관계 패턴을 한 장에 담아 보세요.</p>
+        <form id="card-form">
+          <label for="birth">생년월일 <span>(양력)</span></label>
+          <div class="form-row">
+            <input id="birth" type="date" min="1900-01-01" autocomplete="off" required>
+            <button class="button primary" type="submit">무료 카드 만들기</button>
+          </div>
+          <p class="note" id="birth-note">입력값은 브라우저에서만 사용해요. 이 미리보기는 명식 풀이 대신 날짜에 따라 예시 카드를 보여줘요.</p>
+        </form>
+      </div>
+      <div class="card-column" id="result">
+        <article class="relation-card" aria-labelledby="card-title">
+          <div class="card-top"><span>사이결</span><span>나의 관계 카드</span></div>
+          <div class="ornament" aria-hidden="true">
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            <span class="orbit orbit-three"></span><span class="moon"></span>
+            <span class="star star-one">✦</span><span class="star star-two">✦</span><span class="star star-three">·</span>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker" id="card-kicker">관계 카드 예시</p>
+            <h2 id="card-title">천천히 마음을 여는 사람</h2>
+            <p id="card-line">마음이 놓일 때 비로소 속 이야기를 꺼내요.</p>
+          </div>
+          <div class="card-types" id="card-types"><span>충분한 시간</span><span>작은 약속</span></div>
+        </article>
+        <button type="button" class="button secondary" id="save-card">카드 이미지 저장</button>
+        <span id="card-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
+    <section id="sample" class="sample" aria-labelledby="sample-title">
+      <div class="wrap sample-grid">
+        <div>
+          <p class="eyebrow">상세 풀이 샘플</p>
+          <h2 id="sample-title">관계를 더 깊게<br>읽어 보는 세 장면</h2>
+          <p class="sample-lede">가까워질 때, 엇갈릴 때, 다시 다가갈 때.<br class="desktop-break"> 각 장면에서 해 볼 말까지 담았어요.</p>
+          <div class="price"><strong>4,900원</strong><span>단건 리포트 샘플 · 결제 없음</span></div>
+        </div>
+        <div class="report">
+          <header class="report-head"><span>관계 리포트</span><p id="report-type">천천히 마음을 여는 사람</p></header>
+          <div id="scenes">
+            <details open>
+              <summary>가까워질 때</summary>
+              <p>함께한 시간이 쌓일수록 편해져요. 고마웠던 일을 구체적으로 말하면 상대도 마음을 알아차리기 쉬워요.</p>
+              <blockquote>“지난번에 내가 한 말 기억해 줘서 좋았어.”</blockquote>
+            </details>
+            <details>
+              <summary>엇갈릴 때</summary>
+              <p>생각을 정리하는 동안 아무 말도 없으면 상대는 대화가 끝났다고 느낄 수 있어요.</p>
+              <blockquote>“조금만 생각하고 싶어. 오늘 저녁에 다시 이야기할래?”</blockquote>
+            </details>
+            <details>
+              <summary>다시 다가갈 때</summary>
+              <p>갈등을 다 설명하려 하면 첫마디가 어려워져요. 다시 이어가고 싶다는 마음부터 전해 보세요.</p>
+              <blockquote>“아까는 말을 고르다가 조용해졌어. 네 얘기는 더 듣고 싶어.”</blockquote>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span class="wordmark"><span aria-hidden="true">✳</span> 사이결</span><p>관계를 돌아보기 위한 콘텐츠 미리보기입니다.</p></footer>
+<script>
+const profiles = [
+  {
+    title: "천천히 마음을 여는 사람",
+    line: "마음이 놓일 때 비로소 속 이야기를 꺼내요.",
+    tags: ["충분한 시간", "작은 약속"],
+    scenes: [
+      ["함께한 시간이 쌓일수록 편해져요. 고마웠던 일을 구체적으로 말하면 상대도 마음을 알아차리기 쉬워요.", "지난번에 내가 한 말 기억해 줘서 좋았어."],
+      ["생각을 정리하는 동안 아무 말도 없으면 상대는 대화가 끝났다고 느낄 수 있어요.", "조금만 생각하고 싶어. 오늘 저녁에 다시 이야기할래?"],
+      ["갈등을 다 설명하려 하면 첫마디가 어려워져요. 다시 이어가고 싶다는 마음부터 전해 보세요.", "아까는 말을 고르다가 조용해졌어. 네 얘기는 더 듣고 싶어."],
+    ],
+  },
+  {
+    title: "먼저 온기를 건네는 사람",
+    line: "좋아하는 마음을 말보다 작은 행동으로 먼저 보여줘요.",
+    tags: ["먼저 건네는 마음", "꾸준한 관심"],
+    scenes: [
+      ["상대가 좋아한다고 말한 것을 기억해 두었다가 다정하게 돌려줘요. 행동과 함께 이유를 한마디 전해 보세요.", "네가 이거 좋아한다고 해서 같이 먹고 싶었어."],
+      ["계속 먼저 다가가다 보면 언제부터 서운했는지 놓치기 쉬워요. 다음에 바라는 행동을 구체적으로 말해 보세요.", "다음 만날 날짜는 네가 먼저 잡아 주면 좋겠어."],
+      ["바로 분위기를 풀려고 하면 서로의 서운함이 남을 수 있어요. 상대가 아쉬웠던 순간부터 들어 보세요.", "나는 이때 서운했어. 네가 아쉬웠던 순간도 듣고 싶어."],
+    ],
+  },
+  {
+    title: "대화로 마음을 맞추는 사람",
+    line: "서로의 생각을 들을수록 사이가 가까워져요.",
+    tags: ["솔직한 대화", "호기심"],
+    scenes: [
+      ["같은 일도 서로 다르게 기억한다는 점이 재미있어요. 질문 하나를 던지고 내 답도 함께 꺼내 보세요.", "나는 그런 순간에 마음이 놓이더라. 너는 언제 그래?"],
+      ["빨리 이야기하고 싶은 마음이 상대에게는 답을 재촉하는 것처럼 들릴 수 있어요.", "지금 이야기할 수 있어? 내가 기다리는 게 편하면 말해 줘."],
+      ["서로 다르게 이해한 한 문장을 찾아보세요. 그 말로 전하고 싶었던 뜻을 다시 말하면 대화를 이어가기 쉬워요.", "내가 그때 전하고 싶었던 건 함께 정하고 싶다는 거였어."],
+    ],
+  },
+  {
+    title: "각자의 속도를 아끼는 사람",
+    line: "나란히 있어도 각자의 여유가 있을 때 편안해요.",
+    tags: ["편안한 거리", "함께하는 여유"],
+    scenes: [
+      ["별다른 계획 없이 나란히 보내는 시간에서 친밀함을 느껴요. 편안했던 순간을 상대에게도 알려 주세요.", "오늘 따로 책 읽다가 같이 밥 먹은 시간이 좋았어."],
+      ["혼자 쉬고 싶다는 말이 뜸해지면 상대는 마음이 멀어졌다고 생각할 수 있어요. 다시 연락할 때를 함께 말해 보세요.", "오늘은 혼자 쉬고, 내일 점심에 연락할게."],
+      ["다시 만나서 무얼 할지 아주 작게 정하면 말을 꺼내기 편해져요. 부담 없는 만남부터 제안해 보세요.", "주말에 잠깐 산책할래? 그때 이야기 이어가고 싶어."],
+    ],
+  },
+];
+
+const birth = document.querySelector("#birth");
+const status = document.querySelector("#card-status");
+let profile = profiles[0];
+let isPreview = true;
+
+const today = new Date();
+const month = String(today.getMonth() + 1).padStart(2, "0");
+const day = String(today.getDate()).padStart(2, "0");
+birth.max = `${today.getFullYear()}-${month}-${day}`;
+birth.setAttribute("aria-describedby", "birth-note");
+
+document.querySelector("#card-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!birth.reportValidity()) return;
+
+  // shortcut: birth dates select demo content, replace this with a verified saju engine before offering readings.
+  const [year, birthdayMonth, birthdayDay] = birth.value.split("-").map(Number);
+  profile = profiles[(year + birthdayMonth * 31 + birthdayDay) % profiles.length];
+  isPreview = false;
+
+  document.querySelector("#card-kicker").textContent = "나의 관계 패턴 · 예시 풀이";
+  document.querySelector("#card-title").textContent = profile.title;
+  document.querySelector("#card-line").textContent = profile.line;
+  document.querySelector("#report-type").textContent = profile.title;
+  document.querySelectorAll("#card-types span").forEach((tag, index) => {
+    tag.textContent = profile.tags[index];
+  });
+  document.querySelectorAll("#scenes details").forEach((scene, index) => {
+    const [body, example] = profile.scenes[index];
+    scene.querySelector("p").textContent = body;
+    scene.querySelector("blockquote").textContent = `“${example}”`;
+    scene.open = index === 0;
+  });
+  status.textContent = `${profile.title} 카드와 상세 샘플을 만들었어요.`;
+  document.querySelector("#result").scrollIntoView({ block: "nearest" });
+});
+
+document.querySelector("#save-card").addEventListener("click", () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    status.textContent = "이 브라우저에서 이미지 저장을 지원하지 않아요.";
+    return;
+  }
+  const gradient = ctx.createRadialGradient(540, 420, 20, 540, 540, 790);
+  gradient.addColorStop(0, "#6a3650");
+  gradient.addColorStop(1, "#2d1728");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1080, 1080);
+  ctx.strokeStyle = "#d6a497";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(30, 30, 1020, 1020);
+
+  ctx.font = '36px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillStyle = "#f1c5b8";
+  ctx.fillText("사이결", 70, 109);
+  ctx.textAlign = "right";
+  ctx.fillText("나의 관계 카드", 1010, 109);
+
+  ctx.strokeStyle = "#e9b4adb0";
+  for (const angle of [-0.38, 0.61, 1.53]) {
+    ctx.beginPath();
+    ctx.ellipse(540, 403, 271, 113, angle, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  const moon = ctx.createRadialGradient(507, 364, 8, 540, 403, 108);
+  moon.addColorStop(0, "#ffeade");
+  moon.addColorStop(.45, "#f4bea6");
+  moon.addColorStop(1, "#a45470");
+  ctx.fillStyle = moon;
+  ctx.beginPath();
+  ctx.arc(540, 403, 100, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f1c5b8";
+  ctx.fillText(isPreview ? "관계 카드 예시" : "나의 관계 패턴 · 예시 풀이", 540, 674);
+  ctx.fillStyle = "#fff3e5";
+  ctx.font = 'bold 62px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillText(profile.title, 540, 772, 934);
+  ctx.font = '36px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  ctx.fillText(profile.line, 540, 846, 934);
+  ctx.fillStyle = "#f1c5b8";
+  ctx.fillText(profile.tags.join("   ·   "), 540, 945, 934);
+
+  const link = document.createElement("a");
+  link.download = "saigyeol-card.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  status.textContent = "카드 이미지를 저장했어요.";
+});
+
+</script>
+</body>
+</html>
